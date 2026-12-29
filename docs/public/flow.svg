@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" viewBox="0 0 1080 300">
+  <title>limforson · Frontend Developer</title>
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".4">
+      <stop stop-color="#051922"/><stop offset=".55" stop-color="#06404b"/><stop offset="1" stop-color="#214c88"/>
+    </linearGradient>
+    <linearGradient id="silk" x2=".9" y2=".6">
+      <stop stop-color="#42ffc7" stop-opacity="0"/><stop offset=".5" stop-color="#48ffda"/><stop offset="1" stop-color="#94ccff"/>
+    </linearGradient>
+    <path id="band" d="M300 320C640 320 608 -70 850 80S1070 260 1200 60" fill="none" stroke="url(#silk)" stroke-width="1.6"/>
+    <g id="thread">
+      <use href="#band"/><use href="#band" transform="translate(2 4)"/><use href="#band" transform="translate(4 8)"/><use href="#band" transform="translate(6 12)"/>
+    </g>
+    <g id="wave">
+      <use href="#thread"/><use href="#thread" transform="rotate(-2 800 150) translate(8 16)"/>
+      <use href="#thread" transform="rotate(-4 800 150) translate(16 32)"/>
+      <use href="#thread" transform="rotate(-6 800 150) translate(24 48)"/>
+    </g>
+    <filter id="glow" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="21"/></filter>
+  </defs>
+  <rect width="1080" height="300" fill="url(#sky)"/>
+  <use href="#wave" filter="url(#glow)"/>
+  <use href="#wave" opacity=".84"/>
+  <use href="#wave" transform="rotate(-12 800 150) translate(25 64)" opacity=".45"/>
+  <use href="#wave" transform="rotate(26 800 150) translate(-75 -38)" opacity=".28"/>
+  <text x="66" y="109" font-family="monospace" font-size="23" letter-spacing="3" fill="#81fadd">~/ FRONTEND DEVELOPER</text>
+  <text x="59" y="209" font-family="monospace" font-size="90" font-weight="bold" letter-spacing="-6" fill="#efffff">limforson<tspan fill="#54eacc">_</tspan></text>
+</svg>
