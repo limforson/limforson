@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 112">
+  <title>minifyFont · GitHub</title>
+  <defs>
+    <linearGradient id="sea"><stop stop-color="#0a323d"/><stop offset="1" stop-color="#164f74"/></linearGradient>
+    <path id="line" d="M450 140Q600 -55 735 48T1000 0" stroke="#7cf2ee" fill="none"/>
+  </defs>
+  <rect width="960" height="112" rx="20" fill="url(#sea)"/>
+  <g opacity=".36">
+    <use href="#line" transform="translate(0 0)"/>
+    <use href="#line" transform="translate(2 4)"/>
+    <use href="#line" transform="translate(4 8)"/>
+    <use href="#line" transform="translate(6 12)"/>
+    <use href="#line" transform="translate(8 16)"/>
+    <use href="#line" transform="translate(10 20)"/>
+    <use href="#line" transform="translate(12 24)"/>
+    <use href="#line" transform="translate(14 28)"/>
+    <use href="#line" transform="translate(16 32)"/>
+    <use href="#line" transform="translate(18 36)"/>
+    <use href="#line" transform="translate(20 40)"/>
+    <use href="#line" transform="translate(22 44)"/>
+  </g>
+  <path d="M40 16v80M112 16v80M28 28h96M28 84h96" stroke="#87ffee" stroke-opacity=".48" stroke-dasharray="4 4"/>
+    <path d="M48 84 73 28h5l25 56M56 69h40" stroke="#95ffda" stroke-width="6" fill="none"/>
+  <text x="148" y="71" font-family="monospace" font-weight="bold" font-size="45" fill="#efffff">minifyFont</text>
+  <circle cx="902" cy="56" r="34" fill="#fff" fill-opacity=".12" stroke="#a8e9ff"/>
+  <path d="M888 70l28-28m-25 0h25v25" stroke="#fff" stroke-width="4" fill="none"/>
+</svg>

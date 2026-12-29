@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 112">
+  <title>ai-tech-daily · GitHub</title>
+  <defs>
+    <linearGradient id="sea"><stop stop-color="#0a323d"/><stop offset="1" stop-color="#164f74"/></linearGradient>
+    <path id="line" d="M450 140Q600 -55 735 48T1000 0" stroke="#7cf2ee" fill="none"/>
+  </defs>
+  <rect width="960" height="112" rx="20" fill="url(#sea)"/>
+  <g opacity=".36">
+    <use href="#line" transform="translate(0 0)"/>
+    <use href="#line" transform="translate(2 4)"/>
+    <use href="#line" transform="translate(4 8)"/>
+    <use href="#line" transform="translate(6 12)"/>
+    <use href="#line" transform="translate(8 16)"/>
+    <use href="#line" transform="translate(10 20)"/>
+    <use href="#line" transform="translate(12 24)"/>
+    <use href="#line" transform="translate(14 28)"/>
+    <use href="#line" transform="translate(16 32)"/>
+    <use href="#line" transform="translate(18 36)"/>
+    <use href="#line" transform="translate(20 40)"/>
+    <use href="#line" transform="translate(22 44)"/>
+  </g>
+  <g fill="none" stroke="#a3e4ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="42" y="26" width="68" height="60" rx="8"/><path d="M54 42h18v14H54zM84 42h13M84 55h13M54 70h43"/>
+    </g>
+  <text x="148" y="71" font-family="monospace" font-weight="bold" font-size="45" fill="#efffff">ai-tech-daily</text>
+  <circle cx="902" cy="56" r="34" fill="#fff" fill-opacity=".12" stroke="#a8e9ff"/>
+  <path d="M888 70l28-28m-25 0h25v25" stroke="#fff" stroke-width="4" fill="none"/>
+</svg>
