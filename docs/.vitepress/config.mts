@@ -3,11 +3,14 @@ import { defineTeekConfig } from 'vitepress-theme-teek/config'
 
 // 线上使用项目子路径，本地预览保留根路径。
 const site = process.env.BLOG_URL
+const base = site ? new URL(site).pathname : '/'
 
 // 文章使用 Teek 排版，首页由独立页面控制。
 export default defineConfig({
   extends: defineTeekConfig({ author: { name: 'limforson' } }),
-  base: site ? new URL(site).pathname : '/',
+  base,
+  // 标签页图标跟随站点根路径，兼容嵌套课程页。
+  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: base + 'favicon.svg' }]],
   sitemap: site ? { hostname: site } : undefined,
   lang: 'zh-CN',
   title: 'limforson',

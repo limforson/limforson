@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>limforson · A</title>
+<defs>
+<linearGradient id="base" x2="1" y2="1"><stop stop-color="#12434a"/><stop offset="1" stop-color="#041521"/></linearGradient>
+<linearGradient id="ink" x2="1" y2=".6"><stop stop-color="#96ffe0"/><stop offset=".5" stop-color="#51efcd"/><stop offset="1" stop-color="#80caff"/></linearGradient>
+</defs>
+<rect width="64" height="64" rx="15" fill="url(#base)"/>
+<path d="M18 13V42Q18 50 26 50H37V24Q37 13 48 13H51 M28 30H49" stroke="url(#ink)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
