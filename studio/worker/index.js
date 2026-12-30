@@ -94,7 +94,13 @@ export default {
     try { res=await handle(req,env) }
     catch (error) {
       const details=/^(GitHub |请检查|请补全|请将|提交失败|文章格式|课程格式)/.test(error.message) ? error.message : '操作未完成，请重新加载检查当前状态。'
-      res=Response.json({error:details},{status:502})
+      // 回调出错时只展示安全提示，不返回授权码、令牌或数据库异常。
+      if (new URL(req.url).pathname === '/callback') {
+        const message = error.message.startsWith('D1_') ? '登录会话保存失败' : 'GitHub 身份验证未完成'
+        res=new Response('<meta charset="utf-8"><p>'+message+'。</p><a href="/login">重新登录</a>',{
+          status:502,headers:{'Content-Type':'text/html;charset=utf-8'}
+        })
+      } else res=Response.json({error:details},{status:502})
     }
     const response=new Response(res.body,res)
     response.headers.set('Cache-Control','private, no-store')

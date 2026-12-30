@@ -34,7 +34,8 @@ export async function github(token, path, payload) {
     method:payload?'POST':'GET',
     headers:{Authorization:'Bearer '+token, 'User-Agent':'limforson-studio',Accept:'application/vnd.github+json','Content-Type':'application/json'},
     body:payload ? JSON.stringify(payload) : undefined,
-    redirect:'error', cache:'no-store'
+    // 当前 Workers 兼容日期支持 manual；下方通过 ok 拒绝所有重定向，避免转发令牌。
+    redirect:'manual', cache:'no-store'
   })
   if (!response.ok) throw new Error('GitHub 请求失败，请检查应用安装权限或重新登录。')
   return response.json()
@@ -46,11 +47,13 @@ export async function callback(req,env) {
   const [state, verifier] = (read(req,'flow') || '').split('.')
   if (!state || !verifier || state !== params.get('state') || !params.get('code')) return new Response('授权已失效，请重新登录。',{status:403})
   const response = await fetch('https://github.com/login/oauth/access_token',{
-    method:'POST',headers:{Accept:'application/json'},
+    method:'POST',redirect:'manual',headers:{Accept:'application/json','User-Agent':'limforson-studio'},
     body:new URLSearchParams({client_id:env.CLIENT_ID,client_secret:env.CLIENT_SECRET,code:params.get('code'),code_verifier:verifier,redirect_uri:origin+'/callback'})
   })
+  if (!response.ok) return new Response('GitHub 授权服务暂时不可用，请从后台首页重新登录。',{status:502})
   const {access_token:token} = await response.json()
-  if (!token || (await github(token,'/user')).id !== adminId) return new Response('仅限指定管理员登录。',{status:403})
+  if (!token) return new Response('GitHub 授权码失效，请从后台首页重新登录。',{status:403})
+  if ((await github(token,'/user')).id !== adminId) return new Response('仅限指定管理员登录。',{status:403})
   const sid = random()
   const iv = crypto.getRandomValues(new Uint8Array(12))
   const encrypted = await crypto.subtle.encrypt({name:'AES-GCM',iv},await keyFor(sid),new TextEncoder().encode(token))

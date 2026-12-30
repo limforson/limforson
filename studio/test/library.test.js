@@ -66,6 +66,8 @@ test('未授权隔离、账号校验、私有草稿、发布、回收、恢复�
   const memory=new Map(files.map(row=>[row.id,row.text]))
   const reply=Response.json.bind(Response)
   t.mock.method(globalThis,'fetch',async (url,options)=>{
+    // Node 默认支持 error，但部署的 Workers 兼容日期只允许手动拒绝跳转。
+    assert.equal(options.redirect, 'manual')
     if(url.endsWith('access_token'))return reply({access_token:'fake'})
     if(url.endsWith('/user'))return reply({id:account})
     assert.ok(url.endsWith('/graphql'))
