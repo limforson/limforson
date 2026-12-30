@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" viewBox="0 0 760 380" role="img" aria-labelledby="title">
+  <title id="title">GitHub Pages 的两种默认地址。项目站链接多一段仓库名，个人站直接从根目录访问。</title>
+  <rect width="760" height="380" rx="20" fill="#0b2531"/>
+  <g font-family="monospace" font-size="25" fill="#e6f3f5">
+    <text x="32" y="52" fill="#90dad4" font-size="21">01　项目站　·　仓库 my-blog</text>
+    <text x="32" y="106">https://lin.github.io<tspan fill="#ffbc82" font-weight="bold">/my-blog/</tspan>posts/hello.html</text>
+    <path d="M349 120h133" fill="none" stroke="#ffbc82" stroke-width="3"/>
+    <text x="32" y="155" fill="#ffbc82">base = '/my-blog/'</text>
+    <path d="M32 188H728" stroke="#41626c"/>
+    <text x="32" y="234" fill="#90dad4" font-size="21">02　个人站　·　仓库 lin.github.io</text>
+    <text x="32" y="287">https://lin.github.io<tspan fill="#ffbc82" font-weight="bold">/</tspan>posts/hello.html</text>
+    <path d="M349 300h14" fill="none" stroke="#ffbc82" stroke-width="3"/>
+    <text x="32" y="338" fill="#ffbc82">base = '/'</text>
+  </g>
+</svg>
