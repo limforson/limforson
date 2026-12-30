@@ -4,6 +4,14 @@ sidebar: false
 title: 前端开发与笔记
 ---
 
+<script setup>
+import { withBase } from 'vitepress'
+import { data as posts } from './.vitepress/theme/posts.data'
+
+// 精选下线时回退到最新笔记，避免首页保留失效链接。
+const featured = posts.find(item => item.featured) ?? posts[0]
+</script>
+
 <div class="notebook">
   <header>
     <small>~/ FRONTEND DEVELOPER</small>
@@ -22,7 +30,7 @@ title: 前端开发与笔记
   </section>
   <section id="notes">
   <h2>精选笔记 <small>EDITOR’S PICK</small></h2>
-  <a href="./posts/fonts.html"><small>CSS / 字体</small><strong>中文标题只用了八个字，需要下载整套字体吗？</strong><span>↗</span></a>
+  <a v-if="featured" :href="withBase(featured.url)"><small>{{ featured.tag }}</small><strong>{{ featured.title }}</strong><span>↗</span></a>
   <a href="./notes.html"><small>ARCHIVE</small><strong>浏览全部笔记</strong><span>→</span></a>
   </section>
   <section>

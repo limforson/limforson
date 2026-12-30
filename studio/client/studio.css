@@ -1,0 +1,51 @@
+/* 独立后台不引用公开站点的主题运行时。 */
+:root { color-scheme: light dark; --sea:#08685f; --paper:#f5fbfc; --glass:#ffffff99; --edge:#ffffffda; --vp-c-text-2:#496168; --vp-c-divider:#66868e44; --code:monospace; color:#122e37; }
+@media(prefers-color-scheme:dark) {
+  :root { --sea:#72eed3; --paper:#071620; --glass:#102733a6; --edge:#c2ffff26; --vp-c-text-2:#b4c9ce; color:#e2edf3; }
+}
+* { box-sizing:border-box; }
+body { margin:0; font:16px/1.55 "PingFang SC","Microsoft YaHei",sans-serif; min-height:100vh; background:radial-gradient(ellipse at 10% 0%,#24c7af28,transparent 58%),var(--paper); background-attachment:fixed; }
+h1,h2,p { margin:0; }
+fieldset { margin:0; padding:0; border:0; min-width:0; }
+button,textarea,select,input { color:inherit; font:inherit; border:0; background:none; }
+button:disabled { opacity:.6; }
+a { color:var(--sea); font-size:14px; }
+.studio .vp-doc p { margin:1em 0; }
+/* 后台沿用前台的薄荷色和玻璃面板，文章管理优先保证文字密度。 */
+.studio { max-width: 1180px; margin: auto; padding: 32px 28px 100px; }
+.studio .sheet { border-radius: 22px; background: var(--glass); border: 1px solid var(--edge); padding: 22px; box-shadow: 0 14px 48px #00192c0b; }
+.studio h1 { font-weight: 720; font-size: 32px; line-height: 1.35; letter-spacing: -.03em; }
+.studio h2 { font-size: 19px; font-weight: 650; }
+.studio .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 18px; }
+.studio .identity { padding-bottom: 16px; border-bottom: 1px solid var(--vp-c-divider); }
+.studio small { color: var(--sea); font: bold 13px var(--code); }
+.studio :is(.bar,.line-item,.gate,aside) :is(span,p) { color: var(--vp-c-text-2); font-size: 13px; line-height: 1.7; }
+.studio :is(.identity button,.bar input,.new,.bar strong) { margin-left: auto; }
+.studio button, .studio summary { font-size: 14px; padding: 7px 12px; cursor: pointer; border-radius: 10px; }
+.studio button:is(:hover,[aria-pressed=true]) { color: var(--sea); background: color-mix(in srgb,var(--sea) 12%,transparent); }
+.studio .primary, .studio button.primary:hover { background: var(--sea); color: var(--paper); font-weight: 650; padding: 10px 18px; list-style: none; }
+.studio .new { position: relative; }
+.studio .new div { position: absolute; right: 0; top: 110%; min-width: 170px; background: var(--paper); display: grid; z-index: 2; padding: 10px; }
+.studio .line-item { border-top: 1px solid var(--vp-c-divider); display: grid; grid-template-columns: 104px 1fr 134px 162px; align-items: center; gap: 12px; padding: 15px 0; overflow-wrap: anywhere; }
+.studio input:not([type=checkbox]), .studio textarea, .studio select { background: var(--paper); padding: 9px 12px; border-radius: 10px; color: inherit; border: 1px solid var(--vp-c-divider); max-width: 100%; font-size: 14px; }
+.studio .workspace { display: grid; grid-template-columns: minmax(0,1fr) 280px; align-items: start; gap: 22px; }
+.studio .workspace :is(input:not([type=checkbox]),select,textarea) { width: 100%; }
+.studio .workspace .headline { font-weight: 650; font-size: 22px; background: transparent; border: 0; margin-bottom: 16px; }
+.studio textarea { min-height: 50vh; line-height: 1.8; font-family: var(--code); resize: vertical; }
+.studio aside textarea { min-height: 110px; }
+.studio label { display: block; font-size: 14px; margin: 16px 0; }
+.studio label :is(select,textarea,input:not([type=checkbox])) { margin-top: 6px; }
+.studio .vp-doc { overflow-wrap: anywhere; }
+.studio .vp-doc pre { background: var(--paper); border-radius: 12px; padding: 16px; overflow: auto; }
+.studio [role=status], .studio [role=alert] { padding: 12px; margin-bottom: 16px; border-left: 3px solid var(--sea); background: var(--glass); }
+@media(max-width: 840px) {
+  .studio { padding: 20px 14px 70px; }
+  .studio .workspace { grid-template-columns: minmax(0,1fr); }
+  .studio .line-item { grid-template-columns: 1fr auto; gap: 4px; }
+  .studio .line-item div:first-of-type { grid-row: 2; grid-column: 1/-1; }
+  .studio .line-item div:last-child { grid-column: 1/-1; }
+  .studio .bar input { width: 100%; }
+  .studio .sheet { padding: 14px; }
+  .studio button { padding: 6px 8px; }
+  .studio h1 { font-size: 25px; }
+}

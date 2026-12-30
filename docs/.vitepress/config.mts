@@ -32,7 +32,8 @@ export default defineConfig({
         ]
       },
       { text: '笔记', link: '/notes.html' },
-      { text: 'GitHub', link: 'https://github.com/limforson' }
+      { text: 'GitHub', link: 'https://github.com/limforson' },
+      { text: '后台', link: 'https://limforson-studio.ai-tech-daily.workers.dev/', target: '_self', noIcon: true }
     ]
   }
 })
