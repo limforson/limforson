@@ -7,10 +7,20 @@ const base = site ? new URL(site).pathname : '/'
 
 // 文章使用 Teek 排版，首页由独立页面控制。
 export default defineConfig({
-  extends: defineTeekConfig({ author: { name: 'limforson' } }),
+  extends: defineTeekConfig({
+    author: { name: 'limforson' },
+    // 关闭 Teek 色板，使用 VitePress 导航自带的亮暗开关。
+    themeEnhance: { enabled: false }
+  }),
+  // 每次加载均从暗色开始，站内切页沿用当前选择，不写入本地偏好。
+  appearance: { initialValue: 'dark', storageKey: null },
   base,
   // 标签页图标跟随站点根路径，兼容嵌套课程页。
-  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: base + 'favicon.svg' }]],
+  head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: base + 'favicon.svg' }],
+    // 内置首屏脚本仍读取历史偏好，提前设定暗色以免旧用户看到亮色闪烁。
+    ['script', {}, "document.documentElement.classList.add('dark')"]
+  ],
   sitemap: site ? { hostname: site } : undefined,
   lang: 'zh-CN',
   title: 'limforson',

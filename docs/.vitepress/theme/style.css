@@ -300,9 +300,7 @@ body:has(.knowledge.javascript,.vp-doc a[href$="/javascript.html#roadmap"]) .VPN
 .entries code.sample span { color: var(--shiki-light, #24292e); }
 .dark .entries code.sample span { color: var(--shiki-dark, #e1e4e8); }
 
-/* 后台入口替换右上角的主题切换，保留系统主题适配。 */
-.VPNavBar:has(a[href^="https://limforson-studio."]) :is(.VPNavBarAppearance,.VPNavBarExtra),
-.VPNavScreen:has(a[href^="https://limforson-studio."]) .VPNavScreenAppearance { display: none; }
+/* 后台入口和原生主题开关并排显示。 */
 .VPNavBar .VPNavBarMenu a.VPNavBarMenuLink[href^="https://limforson-studio."] {
   height: 34px;
   margin: auto 0 auto 14px;
