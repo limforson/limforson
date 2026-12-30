@@ -17,7 +17,18 @@ export default defineConfig({
     search: { provider: 'local' },
     outline: { label: '本页目录' },
     nav: [
-      { text: '笔记', link: '/' },
+      { text: '首页', link: '/' },
+      // 课程主页和对应的详情路径共享学科选中态。
+      {
+        text: '三剑客',
+        activeMatch: '^/(?:learn/)?(?:html|css|javascript)(?:/|$)',
+        items: [
+          { text: 'HTML', link: '/html.html', activeMatch: '^/(?:html$|learn/html/)' },
+          { text: 'CSS', link: '/css.html', activeMatch: '^/(?:css$|learn/css/)' },
+          { text: 'JavaScript', link: '/javascript.html', activeMatch: '^/(?:javascript$|learn/javascript/)' }
+        ]
+      },
+      { text: '笔记', link: '/notes.html' },
       { text: 'GitHub', link: 'https://github.com/limforson' }
     ]
   }

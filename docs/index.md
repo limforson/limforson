@@ -1,6 +1,7 @@
 ---
 layout: page
-title: 开发笔记
+sidebar: false
+title: 前端开发与笔记
 ---
 
 <div class="notebook">
@@ -9,11 +10,20 @@ title: 开发笔记
     <h1>limforson<i>_</i></h1>
   <p>我是一名前端开发者，用 Vue 和 TypeScript 做界面，也写工具精简中文字库、整理 AI 资讯。</p>
   <p lang="en">I build web interfaces and small tools. These are my notes on Chinese typography and curating AI news.</p>
+    <a class="explore" href="#learn">探索知识库 ↓</a>
   </header>
-  <section>
-  <h2>开发笔记 <small>FIELD NOTES</small></h2>
-  <a href="./posts/fonts.html"><small>02 / CSS</small><strong>中文标题只用了八个字，需要下载整套字体吗？</strong><span>↗</span></a>
-  <a href="./posts/digest.html"><small>01 / AI</small><strong>同一条 AI 新闻，怎样避免收录三次？</strong><span>↗</span></a>
+  <section class="paths" id="learn">
+    <h2>前端三剑客 <small>FUNDAMENTALS</small></h2>
+    <div class="tracks">
+      <a class="html" href="./html.html"><small>01 / STRUCTURE</small><b>&lt;/&gt;</b><strong>HTML</strong>语义结构与标签预览</a>
+      <a class="css" href="./css.html"><small>02 / STYLE</small><b>{ }</b><strong>CSS</strong>视觉样式与弹性布局</a>
+      <a class="javascript" href="./javascript.html"><small>03 / LOGIC</small><b>JS</b><strong>JavaScript</strong>数据处理与数组变换</a>
+    </div>
+  </section>
+  <section id="notes">
+  <h2>精选笔记 <small>EDITOR’S PICK</small></h2>
+  <a href="./posts/fonts.html"><small>CSS / 字体</small><strong>中文标题只用了八个字，需要下载整套字体吗？</strong><span>↗</span></a>
+  <a href="./notes.html"><small>ARCHIVE</small><strong>浏览全部笔记</strong><span>→</span></a>
   </section>
   <section>
   <h2>开源项目 <small>PROJECTS</small></h2>

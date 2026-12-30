@@ -1,3 +1,11 @@
+---
+title: 同一条 AI 新闻，怎样避免收录三次？
+published: "2026-12-29"
+topic: AI
+featured: false
+description: 当官方公告、转载和评测同时出现，如何判断哪些值得单独保留？
+---
+
 # 同一条 AI 新闻，怎样避免收录三次？
 
 一份[科技日报](https://github.com/limforson/ai-tech-daily)可能同时读到官方公告、媒体转载和独立评测。三篇标题都带着同一个模型名，该保留几条？

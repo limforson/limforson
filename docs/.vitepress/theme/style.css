@@ -99,3 +99,203 @@ body {
   .notebook p { max-width: none; }
   .notebook span { display: none; }
 }
+
+/* 学科色随明暗模式切换，首页入口与各自的知识页保持一致。 */
+:is(.tracks a, .knowledge).html { --tone: #a93617; --glow: #ff805f; }
+:is(.tracks a, .knowledge).css { --tone: #065999; --glow: #59bfff; }
+:is(.tracks a, .knowledge).javascript { --tone: #815200; --glow: #f7d85b; }
+.dark :is(.tracks a, .knowledge) { --tone: var(--glow); }
+.notebook .explore {
+  display: inline-block;
+  margin: 18px 0 0;
+  padding: 10px 18px;
+  background: var(--sea);
+  color: var(--paper);
+  font-weight: 600;
+}
+.notebook .explore:hover, .notebook .explore:focus-visible { color: var(--paper); }
+.paths { grid-column: 1 / -1; }
+.paths, #notes { scroll-margin-top: 90px; }
+.tracks, .entries { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.tracks a {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 90% 26%,color-mix(in srgb,var(--glow) 26%,transparent),transparent 55%),var(--glass);
+  padding: 24px;
+  margin: 0;
+  font-size: 14px;
+}
+.tracks a:hover, .tracks a:focus-visible { border-color: var(--tone); color: var(--tone); }
+.tracks b {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font: bold 32px var(--code);
+  color: var(--tone);
+  letter-spacing: -.1em;
+  transform: rotate(-9deg);
+}
+.tracks strong { font: bold 26px var(--code); margin: 36px 0 6px; letter-spacing: -.06em; }
+.tracks small, .knowledge :is(small,span,h3) { color: var(--tone); }
+body:has(.knowledge) {
+  background: radial-gradient(ellipse at 80% 0%,color-mix(in srgb,var(--light) 25%,transparent),transparent 62%),var(--paper);
+}
+body:has(.knowledge.html) { --light: #ff805f; }
+body:has(.knowledge.css) { --light: #59bfff; }
+body:has(.knowledge.javascript) { --light: #f7d85b; }
+.knowledge { max-width: 1120px; padding: 56px 36px 100px; margin: auto; }
+.lead { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 32px; margin-bottom: 42px; }
+.knowledge h1 { font: bold clamp(38px,6vw,76px)/1.2 var(--code); letter-spacing: -.085em; margin: 16px 0; }
+.knowledge small { font: 600 13px var(--code); letter-spacing: .06em; }
+.knowledge h2 { font-size: 23px; font-weight: 650; }
+.knowledge h3 { font: bold 20px var(--code); margin: 10px 0; }
+.knowledge p { line-height: 1.7; }
+.play, .entries article {
+  background: var(--glass);
+  border: 1px solid var(--edge);
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 0 12px 36px #001e3510;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.lookup, .choices, .play label, .play output { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.lookup { justify-content: space-between; }
+.choices { margin: 18px 0; }
+.choices small { margin-left: auto; }
+.knowledge button, .knowledge input:not([type=range]) {
+  padding: 7px 12px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--glass);
+  border-radius: 12px;
+  font-size: 14px;
+}
+.knowledge input:not([type=range]) { width: 100%; }
+.lookup input[type=search] { max-width: 360px; }
+.knowledge input[type=range] { accent-color: var(--tone); flex: 1; }
+.knowledge button:hover, .knowledge input:focus { border-color: var(--tone); }
+.knowledge button[aria-pressed=true], .play b { background: var(--tone); color: var(--paper); }
+.knowledge code { display: block; font: 14px/1.6 var(--code); padding: 10px; background: var(--paper); border-radius: 10px; margin-top: 14px; }
+.play output { justify-content: center; min-height: 58px; margin-top: 10px; font: 20px var(--code); }
+.play output > * { min-width: 0; }
+.play b { text-align: center; width: 36px; line-height: 36px; border-radius: 9px; }
+@media (max-width: 900px) {
+  .tracks, .lead, .entries { grid-template-columns: minmax(0,1fr); }
+  .knowledge { padding: 34px 18px 80px; }
+  .tracks strong { margin-top: 14px; }
+  .play { padding: 16px; }
+  .choices button { padding: 7px 9px; }
+}
+
+/* 每一阶段的课程按序号排列，窄屏沿单列继续阅读。 */
+#roadmap { scroll-margin-top: 100px; margin-bottom: 44px; }
+.stages { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; margin-top: 20px; }
+.stages section { border-top: 2px solid var(--tone); padding-top: 8px; }
+.stages a { display: flex; align-items: baseline; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--vp-c-divider); }
+.stages a:hover, .entries a:hover { text-decoration: underline; color: var(--tone); }
+.entries article { position: relative; }
+.entries h3 { overflow-wrap: anywhere; }
+.entries code { white-space: pre-wrap; max-height: 9em; overflow: auto; }
+.entries small { display: inline-block; }
+
+/* 笔记采用刊头、跨栏插图与时间索引，和课程卡片形成区分。 */
+.journal {
+  --tone: var(--sea);
+  --serif: 'Songti SC', 'Noto Serif CJK SC', Georgia, serif;
+  max-width: 1050px;
+  margin: auto;
+  padding: 48px 32px 96px;
+}
+.journal header, .issue { display: flex; align-items: baseline; gap: 16px; }
+.journal header { justify-content: space-between; border-bottom: 3px double currentColor; padding-bottom: 16px; }
+.journal h1 { font: 800 clamp(32px,5vw,60px)/1.2 var(--serif); letter-spacing: .06em; }
+.journal small, .journal time { color: var(--sea); font: 600 13px var(--code); letter-spacing: .06em; }
+.cover-story { display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; gap: 6%; padding: 38px 0; margin-bottom: 32px; border-bottom: 1px solid currentColor; }
+.cover-story h2 { font: bold clamp(26px,3.4vw,42px)/1.35 var(--serif); margin: 20px 0 16px; }
+.cover-story p { line-height: 1.85; margin-bottom: 20px; }
+.cover-story strong, .journal a:hover { color: var(--sea); }
+.specimen {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  min-height: 280px;
+  background: repeating-linear-gradient(90deg,#ffffff16 0 1px,transparent 1px 40px),
+    repeating-linear-gradient(#ffffff16 0 1px,transparent 1px 40px),
+    linear-gradient(135deg,#113441,#10625e);
+  color: #c9ffdf;
+  font: bold clamp(130px,16vw,210px)/1 var(--serif);
+}
+.specimen i { position: absolute; right: 0; bottom: -8px; font: italic 104px/1 Georgia,serif; color: #ffb086; }
+.journal section h2 { font: bold 24px var(--serif); }
+.journal :is(button,select,input) { padding: 8px 14px; font: inherit; background: var(--glass); border: 1px solid var(--vp-c-divider); border-radius: 8px; }
+.journal select { cursor: pointer; appearance: auto; }
+.journal option { background: var(--paper); }
+.journal button[aria-pressed=true] { background: var(--sea); color: var(--paper); }
+.journal input { margin-left: auto; min-width: 0; }
+.issue { padding: 22px 0; border-top: 1px solid var(--vp-c-divider); }
+.issue small { min-width: 44px; }
+.issue span { margin-left: auto; }
+@media (max-width: 820px) {
+  .stages, .cover-story { grid-template-columns: 1fr; gap: 24px; }
+  .journal { padding: 30px 20px 80px; }
+  .journal header, .issue { flex-wrap: wrap; }
+  .specimen { min-height: 190px; grid-row: 1; }
+  .journal input, .issue strong { width: 100%; }
+  .issue span { display: none; }
+}
+
+/* 导航使用主题原生下拉与移动端折叠，同一学科沿用首页的识别色。 */
+:is(.VPNavBarMenuGroup, .VPNavScreenMenuGroup) a[href$="/html.html"] { --accent: #ff805f; --symbol: "</>"; }
+:is(.VPNavBarMenuGroup, .VPNavScreenMenuGroup) a[href$="/css.html"] { --accent: #59bfff; --symbol: "{ }"; }
+:is(.VPNavBarMenuGroup, .VPNavScreenMenuGroup) a[href$="/javascript.html"] { --accent: #f7d85b; --symbol: "JS"; }
+.VPNavBarMenuGroup:has(a[href$="/html.html"]) .VPMenu {
+  padding: 8px;
+  border-radius: 18px;
+  min-width: 196px;
+  background: color-mix(in srgb,var(--paper) 94%,transparent);
+  backdrop-filter: blur(22px);
+  border: 1px solid var(--edge);
+}
+:is(.VPNavBarMenuGroup, .VPNavScreenMenuGroup) a:is([href$="/html.html"],[href$="/css.html"],[href$="/javascript.html"]) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 12px;
+  border-radius: 11px;
+  color: var(--vp-c-text-1);
+  font-weight: 600;
+}
+:is(.VPNavBarMenuGroup, .VPNavScreenMenuGroup) a::before {
+  content: var(--symbol);
+  font: bold 13px/28px var(--code);
+  text-align: center;
+  width: 32px;
+  border-radius: 8px;
+  background: color-mix(in srgb,var(--accent) 24%,var(--paper));
+}
+.dark :is(.VPNavBarMenuGroup, .VPNavScreenMenuGroup) a::before { color: var(--accent); }
+.VPNavBarMenuGroup.active .button { color: var(--sea); }
+.VPNavBarMenuGroup .VPMenuLink a:is(.active,:hover,:focus-visible),
+.VPNavScreenMenuGroup a:is(:hover,:focus-visible),
+body:has(.knowledge.html,.vp-doc a[href$="/html.html#roadmap"]) .VPNavScreenMenuGroup a[href$="/html.html"],
+body:has(.knowledge.css,.vp-doc a[href$="/css.html#roadmap"]) .VPNavScreenMenuGroup a[href$="/css.html"],
+body:has(.knowledge.javascript,.vp-doc a[href$="/javascript.html#roadmap"]) .VPNavScreenMenuGroup a[href$="/javascript.html"] {
+  background: color-mix(in srgb,var(--accent) 16%,transparent);
+  box-shadow: inset 3px 0 var(--accent);
+}
+
+/* 速查示例复用详情页的双主题语法色，保留缩进和自动换行。 */
+.entries code.sample {
+  background: #f6f8fa;
+  padding: 14px;
+  border: 1px solid var(--vp-c-divider);
+  tab-size: 2;
+  overflow-wrap: anywhere;
+}
+.dark .entries code.sample { background: #0d1822; }
+.entries code.sample span { color: var(--shiki-light, #24292e); }
+.dark .entries code.sample span { color: var(--shiki-dark, #e1e4e8); }
